@@ -8,7 +8,7 @@
 
   <body>
     <div class="container">
-      <ul class="comments">
+      <ul class="comments" id="comments">
         <li class="comment">
           <div class="comment-header">
             <div>Глеб Фокин</div>
@@ -49,23 +49,91 @@
           type="text"
           class="add-form-name"
           placeholder="Введите ваше имя"
+          id="name"
         />
         <textarea
           type="textarea"
           class="add-form-text"
           placeholder="Введите ваш коментарий"
           rows="4"
+          id="comment"
         ></textarea>
         <div class="add-form-row">
-          <button class="add-form-button">Написать</button>
+          <button class="add-form-button" id="button">Написать</button>
         </div>
       </div>
     </div>
   </body>
 
   <script>
-    "use strict";
-    // Код писать здесь
-    console.log("It works!");
+    const nameEl = document.getElementById("name");
+    const textEl = document.getElementById("comment");
+    const buttonEl = document.getElementById("button");
+    const commentsEl = document.getElementById("comments");
+
+    buttonEl.addEventListener("click", () => {
+      if (textEl.value === '' && nameEl.value === '') {
+        textEl.classList.add("error");
+        nameEl.classList.add("error");
+        return;
+      }
+      
+      if (nameEl.value === '') {
+        nameEl.classList.add("error");
+        return;
+      }
+
+      if (textEl.value === '') {
+        textEl.classList.add("error");
+        return;
+      }
+
+      let date = new Date();
+      let day = date.getDate();
+      let month = date.getMonth() + 1;
+
+      if (String(day).length === 1) {
+        day = "0" + String(day);
+      }
+      if (String(month).length === 1) {
+        month = "0" + String(month);
+      }
+
+      date = `${day}.${month}.${date.getFullYear()-2000} ${date.getHours()}:${date.getMinutes()}`
+
+      const commentLi = document.createElement("li")
+      commentLi.innerHTML = `<li class="comment">
+          <div class="comment-header">
+            <div>${nameEl.value}</div>
+            <div>${date}</div>
+          </div>
+          <div class="comment-body">
+            <div class="comment-text">
+              ${textEl.value}
+            </div>
+          </div>
+          <div class="comment-footer">
+            <div class="likes">
+              <span class="likes-counter">0</span>
+              <button class="like-button"></button>
+            </div>
+          </div>
+        </li>`
+
+      commentsEl.appendChild(commentLi);
+
+      nameEl.value = "";
+      textEl.value = "";
+    })
+
+    nameEl.addEventListener("input", () => {
+      nameEl.classList.remove("error");
+      console.log('input')
+    })
+
+    textEl.addEventListener("input", () => {
+      textEl.classList.remove("error");
+      console.log('input')
+    })
   </script>
 </html>
