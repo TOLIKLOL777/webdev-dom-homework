@@ -51,6 +51,11 @@
       for (const like of likes) {
         like.addEventListener("click", () => {
           const index = like.dataset.index;
+          if (listcomments[index].isliked) {
+            listcomments[index].likes--
+          } else {
+            listcomments[index].likes++
+          }
           listcomments[index].isliked = listcomments[index].isliked ? false:true;
           rendercomments();
         });
@@ -79,10 +84,10 @@
       }).join("");
 
       commentsEl.innerHTML = commentsHtml;
+      like_button();
     }
 
     rendercomments();
-    like_button();
 
     buttonEl.addEventListener("click", () => {
       if (textEl.value === '' && nameEl.value === '') {
