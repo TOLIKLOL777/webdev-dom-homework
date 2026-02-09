@@ -45,11 +45,11 @@
     const buttonEl = document.getElementById("button");
     const commentsEl = document.getElementById("comments");
     
-    const like_button = () => {
+    const InitLikeButton = () => {
       const likes = document.querySelectorAll(".like-button");
 
       for (const like of likes) {
-        like.addEventListener("click", () => {
+        like.addEventListener("click", (event) => {
           const index = like.dataset.index;
           if (listcomments[index].isliked) {
             listcomments[index].likes--
@@ -57,14 +57,28 @@
             listcomments[index].likes++
           }
           listcomments[index].isliked = listcomments[index].isliked ? false:true;
+          event.stopPropagation();
           rendercomments();
+        });
+      }
+    };
+
+    const InitAnswerCommment = () => {
+      const commentElements = document.querySelectorAll("li");
+
+      for (const commmentEl of commentElements) {
+        commmentEl.addEventListener("click", () => {
+          const name = listcomments[commmentEl.dataset.number].name;
+          const text = listcomments[commmentEl.dataset.number].text;
+          nameEl.value = "Ответ на комментарий: " + name;
+          textEl.value = "> " + text;
         });
       }
     };
 
     const rendercomments = () => {
       const commentsHtml = listcomments.map((comment, index) => {
-        return `<li class="comment">
+        return `<li class="comment" data-number="${index}">
           <div class="comment-header">
             <div>${comment.name}</div>
             <div>${comment.date}</div>
@@ -84,7 +98,8 @@
       }).join("");
 
       commentsEl.innerHTML = commentsHtml;
-      like_button();
+      InitLikeButton();
+      InitAnswerCommment();
     }
 
     rendercomments();
@@ -129,7 +144,11 @@
 
       const commentLi = document.createElement("li");
       
-      const newcomment = {name: nameEl.value, date: commentdate, text: textEl.value, likes: 0, isliked: false}
+      const newcomment = {name: nameEl.value.replaceAll("<","&lt;").replaceAll(">", "&gt;"),
+      date: commentdate, 
+      text: textEl.value.replaceAll("<","&lt;").replaceAll(">", "&gt;"), 
+      likes: 0, isliked: false}
+      
       listcomments.push(newcomment)
       rendercomments();
 
