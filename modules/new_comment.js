@@ -34,16 +34,14 @@ export function init_form() {
         if (String(month).length === 1) {
             month = '0' + String(month)
         }
-        if (String(hours).lenght === 1) {
+        if (String(hours).length === 1) {
             hours = '0' + String(hours)
         }
-        if (String(minutes).lenght === 1) {
-            minutes = '0' + String(hours)
+        if (String(minutes).length === 1) {
+            minutes = '0' + String(minutes)
         }
 
         let commentdate = `${day}.${month}.${date.getFullYear() - 2000} ${hours}:${minutes}`
-
-        const commentLi = document.createElement('li')
 
         const newcomment = {
             name: nameEl.value.replaceAll('<', '&lt;').replaceAll('>', '&gt;'),
@@ -62,11 +60,9 @@ export function init_form() {
 
     nameEl.addEventListener('input', () => {
         nameEl.classList.remove('error')
-        console.log('input')
     })
 
     textEl.addEventListener('input', () => {
         textEl.classList.remove('error')
-        console.log('input')
     })
 }

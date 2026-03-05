@@ -1,6 +1,22 @@
 import { listcomments } from './commentsData.js'
 import { rendercomments } from './rendercomment.js'
 
+
+export const InitAnswerCommment = () => {
+    const nameEl = document.getElementById('name')
+    const textEl = document.getElementById('comment')
+    const commentElements = document.querySelectorAll('li')
+
+    for (const commmentEl of commentElements) {
+        commmentEl.addEventListener('click', () => {
+            const name = listcomments[commmentEl.dataset.number].name
+            const text = listcomments[commmentEl.dataset.number].text
+            nameEl.value = 'Ответ на комментарий: ' + name
+            textEl.value = '> ' + text
+        })
+    }
+}
+
 export const InitLikeButton = () => {
     const likes = document.querySelectorAll('.like-button')
 
@@ -17,21 +33,6 @@ export const InitLikeButton = () => {
                 : true
             event.stopPropagation()
             rendercomments()
-        })
-    }
-}
-
-export const InitAnswerCommment = () => {
-    const nameEl = document.getElementById('name')
-    const textEl = document.getElementById('comment')
-    const commentElements = document.querySelectorAll('li')
-
-    for (const commmentEl of commentElements) {
-        commmentEl.addEventListener('click', () => {
-            const name = listcomments[commmentEl.dataset.number].name
-            const text = listcomments[commmentEl.dataset.number].text
-            nameEl.value = 'Ответ на комментарий: ' + name
-            textEl.value = '> ' + text
         })
     }
 }
