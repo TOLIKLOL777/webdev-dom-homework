@@ -3,12 +3,35 @@ import { InitAnswerCommment, InitLikeButton } from './init_comments.js'
 
 export const rendercomments = () => {
     const commentsEl = document.getElementById('comments')
+
     const commentsHtml = listcomments
         .map((comment, index) => {
+            let string_date = new Date(comment.date)
+            let years = string_date.getFullYear()
+            let month = string_date.getMonth() + 1
+            let day = string_date.getDate()
+            let hours = string_date.getHours()
+            let minutes = string_date.getMinutes()
+            let seconds = string_date.getSeconds()
+
+            if (String(day).length === 1) {
+                day = '0' + String(day)
+            }
+            if (String(month).length === 1) {
+                month = '0' + String(month)
+            }
+            if (String(hours).length === 1) {
+                hours = '0' + String(hours)
+            }
+            if (String(minutes).length === 1) {
+                minutes = '0' + String(minutes)
+            }
+
+            const date = `${day}.${month}.${years} ${hours}:${minutes}:${seconds}`
             return `<li class="comment" data-number="${index}">
     <div class="comment-header">
-    <div>${comment.name}</div>
-    <div>${comment.date}</div>
+    <div>${comment.author.name}</div>
+    <div>${date}</div>
     </div>
     <div class="comment-body">
     <div class="comment-text">

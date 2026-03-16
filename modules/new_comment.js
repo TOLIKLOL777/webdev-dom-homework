@@ -1,5 +1,4 @@
-import { listcomments } from './commentsData.js'
-import { rendercomments } from './rendercomment.js'
+import { api_post } from './API.js'
 
 export function init_form() {
     const buttonEl = document.getElementById('button')
@@ -44,15 +43,11 @@ export function init_form() {
         let commentdate = `${day}.${month}.${date.getFullYear() - 2000} ${hours}:${minutes}`
 
         const newcomment = {
-            name: nameEl.value.replaceAll('<', '&lt;').replaceAll('>', '&gt;'),
-            date: commentdate,
             text: textEl.value.replaceAll('<', '&lt;').replaceAll('>', '&gt;'),
-            likes: 0,
-            isliked: false,
+            name: nameEl.value.replaceAll('<', '&lt;').replaceAll('>', '&gt;'),
         }
 
-        listcomments.push(newcomment)
-        rendercomments()
+        api_post(newcomment)
 
         nameEl.value = ''
         textEl.value = ''

@@ -1,5 +1,5 @@
-import { rendercomments } from './modules/rendercomment.js'
 import { init_form } from './modules/new_comment.js'
+import { api_get, api_post } from './modules/API.js'
 
-rendercomments()
+api_get()
 init_form()
