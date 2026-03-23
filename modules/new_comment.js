@@ -21,27 +21,6 @@ export function init_form() {
             return
         }
 
-        let date = new Date()
-        let day = date.getDate()
-        let month = date.getMonth() + 1
-        let hours = date.getHours()
-        let minutes = date.getMinutes()
-
-        if (String(day).length === 1) {
-            day = '0' + String(day)
-        }
-        if (String(month).length === 1) {
-            month = '0' + String(month)
-        }
-        if (String(hours).length === 1) {
-            hours = '0' + String(hours)
-        }
-        if (String(minutes).length === 1) {
-            minutes = '0' + String(minutes)
-        }
-
-        let commentdate = `${day}.${month}.${date.getFullYear() - 2000} ${hours}:${minutes}`
-
         const newcomment = {
             text: textEl.value.replaceAll('<', '&lt;').replaceAll('>', '&gt;'),
             name: nameEl.value.replaceAll('<', '&lt;').replaceAll('>', '&gt;'),

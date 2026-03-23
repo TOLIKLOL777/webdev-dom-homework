@@ -26,6 +26,9 @@ export const rendercomments = () => {
             if (String(minutes).length === 1) {
                 minutes = '0' + String(minutes)
             }
+            if (String(seconds).length === 1) {
+                seconds = '0' + String(seconds)
+            }
 
             const date = `${day}.${month}.${years} ${hours}:${minutes}:${seconds}`
             return `<li class="comment" data-number="${index}">
