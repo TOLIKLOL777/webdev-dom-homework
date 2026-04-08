@@ -23,12 +23,10 @@ export function init_form() {
 
         const newcomment = {
             text: textEl.value.replaceAll('<', '&lt;').replaceAll('>', '&gt;'),
-            name: nameEl.value.replaceAll('<', '&lt;').replaceAll('>', '&gt;'),
         }
 
         api_post(newcomment)
 
-        nameEl.value = ''
         textEl.value = ''
     })
 

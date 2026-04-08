@@ -163,3 +163,60 @@ body {
 .error {
     background-color: red;
 }
+
+.login-text {
+    padding-top: 80px;
+    font-size: 32px;
+}
+
+.transition-btn {
+    margin-top: 24px;
+    font-size: 24px;
+    padding: 10px 20px;
+    background-color: #bcec30;
+    border: none;
+    border-radius: 18px;
+    cursor: pointer;
+}
+
+.transition-btn {
+    opacity: 0.9;
+}
+
+.login-form {
+    padding: 70px;
+    margin-top: 40px;
+    box-sizing: border-box;
+    background: radial-gradient(
+        75.42% 75.42% at 50% 42.37%,
+        rgba(53, 53, 53, 0.178) 22.92%,
+        #5900ff 100%
+    );
+    filter: drop-shadow(0px 20px 67px rgba(0, 0, 0, 0.08));
+    border-radius: 20px;
+}
+
+.login-form__text {
+    font-size: 20px;
+}
+
+.login-form__login,
+.login-form__name,
+.login-form__password {
+    font-size: 16px;
+    font-family: Helvetica;
+    border-radius: 8px;
+    border: none;
+    padding: 8px;
+}
+
+.login-form__button,
+.login-form__button_reg {
+    margin-top: 24px;
+    font-size: 24px;
+    padding: 8px 15px;
+    background-color: #bcec30;
+    border: none;
+    border-radius: 18px;
+    cursor: pointer;
+}
