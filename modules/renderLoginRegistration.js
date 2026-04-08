@@ -1,6 +1,6 @@
 import { login, registration } from './API.js'
 
-export const renderLogin = () => {
+export const renderLoginRegistration = () => {
     const login_text = document.getElementById('login')
     const form = document.getElementById('form')
     const login_form = document.getElementById('login-form')
