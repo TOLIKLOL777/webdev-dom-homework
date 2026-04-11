@@ -110,6 +110,7 @@ export function login({ login, password }) {
             }
         })
         .then((data) => {
+            console.log(data)
             form.style.display = 'flex'
             login_form.style.display = 'none'
             nameEl.value = data.user.name
@@ -123,6 +124,7 @@ export function login({ login, password }) {
 export function registration({ login, name, password }) {
     const form = document.getElementById('form')
     const login_form = document.getElementById('login-form')
+    const nameEl = document.getElementById('name')
     return fetch('https://wedev-api.sky.pro/api/user', {
         method: 'POST',
         body: JSON.stringify({
@@ -145,9 +147,12 @@ export function registration({ login, name, password }) {
                 throw new Error(`Что-то пошло не так`)
             }
         })
-        .then(() => {
+        .then((data) => {
+            console.log(data)
             form.style.display = 'flex'
             login_form.style.display = 'none'
+            nameEl.value = data.user.name
+            updateToken(data.user.token)
         })
         .catch((error) => {
             alert(error.message)

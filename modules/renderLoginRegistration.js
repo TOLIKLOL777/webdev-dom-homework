@@ -47,8 +47,6 @@ export const renderLoginRegistration = () => {
             login({
                 login: loginEl.value,
                 password: passwordEl.value,
-            }).then((responseData) => {
-                console.log(responseData)
             })
         })
 
@@ -92,8 +90,6 @@ export const renderLoginRegistration = () => {
                     login: loginEl.value,
                     name: nameEl.value,
                     password: passwordEl.value,
-                }).then((responseData) => {
-                    console.log(responseData)
                 })
             })
         })
