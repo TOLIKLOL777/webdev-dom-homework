@@ -1,5 +1,5 @@
-import { listcomments } from './commentsData.js'
-import { rendercomments } from './rendercomment.js'
+import { listcomments } from './commentsData'
+import { rendercomments } from './rendercomment'
 
 function delay(interval = 300) {
     return new Promise((resolve) => {

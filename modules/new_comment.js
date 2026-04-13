@@ -1,4 +1,4 @@
-import { api_post } from './API.js'
+import { api_post } from './API'
 
 export function init_form() {
     const buttonEl = document.getElementById('button')

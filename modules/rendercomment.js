@@ -1,5 +1,5 @@
-import { listcomments } from './commentsData.js'
-import { InitAnswerCommment, InitLikeButton } from './init_comments.js'
+import { listcomments } from './commentsData'
+import { InitAnswerCommment, InitLikeButton } from './init_comments'
 
 export const rendercomments = () => {
     const commentsEl = document.getElementById('comments')

@@ -1,5 +1,5 @@
-import { updateComments } from './commentsData.js'
-import { rendercomments } from './rendercomment.js'
+import { updateComments } from './commentsData'
+import { rendercomments } from './rendercomment'
 
 let token = ''
 

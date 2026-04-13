@@ -1,4 +1,4 @@
-import { login, registration } from './API.js'
+import { login, registration } from './API'
 
 export const renderLoginRegistration = () => {
     const login_text = document.getElementById('login')

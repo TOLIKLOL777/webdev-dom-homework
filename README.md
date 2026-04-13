@@ -15,12 +15,12 @@ https://glebkaf.github.io/webdev-dom-homework/
 Для того чтобы использовать API, замените `:personal-key` на свое имя и фамилию, например мой адрес апи для получения комментов выглядит так:
 
 ```
-https://wedev-api.sky.pro/api/v1/tolya-konstantinov/comments
+https://wedev-api.sky.pro/api/v2/tolya-konstantinov/comments
 ```
 
 ## Получить список комментариев
 
-адрес: https://wedev-api.sky.pro/api/v1/:personal-key/comments
+адрес: https://wedev-api.sky.pro/api/v2/:personal-key/comments
 
 метод: GET
 
@@ -43,7 +43,7 @@ https://wedev-api.sky.pro/api/v1/tolya-konstantinov/comments
 
 ## Добавить новый комментарий
 
-адрес: https://wedev-api.sky.pro/api/v1/:personal-key/comments
+адрес: https://wedev-api.sky.pro/api/v2/:personal-key/comments
 
 метод: POST
 
