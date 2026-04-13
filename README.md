@@ -9,7 +9,7 @@ https://glebkaf.github.io/webdev-dom-homework/
 Запустить в терминале эту команду
 
 ```
-
+npm run build
 ```
 
 ## Как разрабатывать
