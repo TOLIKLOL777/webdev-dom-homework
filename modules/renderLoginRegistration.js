@@ -81,7 +81,7 @@ export const renderLoginRegistration = () => {
             const registration_button = document.getElementById(
                 'registration-button',
             )
-            const nameEl = document.getElementById('form-name')
+            let nameEl = document.getElementById('form-name')
             loginEl = document.getElementById('form-login')
             passwordEl = document.getElementById('form-password')
 

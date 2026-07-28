@@ -88,6 +88,7 @@ export function login({ login, password }) {
     const form = document.getElementById('form')
     const login_form = document.getElementById('login-form')
     const nameEl = document.getElementById('name')
+    const textEl = document.getElementById('comment')
     return fetch('https://wedev-api.sky.pro/api/user/login', {
         method: 'POST',
         body: JSON.stringify({
@@ -113,6 +114,7 @@ export function login({ login, password }) {
             console.log(data)
             form.style.display = 'flex'
             login_form.style.display = 'none'
+            textEl.value = ""
             nameEl.value = data.user.name
             updateToken(data.user.token)
         })
@@ -125,6 +127,7 @@ export function registration({ login, name, password }) {
     const form = document.getElementById('form')
     const login_form = document.getElementById('login-form')
     const nameEl = document.getElementById('name')
+    const textEl = document.getElementById('comment')
     return fetch('https://wedev-api.sky.pro/api/user', {
         method: 'POST',
         body: JSON.stringify({
@@ -151,6 +154,7 @@ export function registration({ login, name, password }) {
             console.log(data)
             form.style.display = 'flex'
             login_form.style.display = 'none'
+            textEl.value = ""
             nameEl.value = data.user.name
             updateToken(data.user.token)
         })
